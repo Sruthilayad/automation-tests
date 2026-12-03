@@ -1,11 +1,12 @@
 import{test,expect} from '@playwright/test';
 
-test ('Iframe element visibility', async({page}) => {
-    await page.goto('https://practice.expandtesting.com/iframe');
+test ('type text inside the editor iframe', async({page}) => {
+    await page.goto('https://the-internet.herokuapp.com/iframe');
      //await page.pause();
 
-   const iframe = page.frameLocator('iframe').first();
+   const editor = page.frameLocator('#mce_0_ifr');
+   await editor.locator('#tinymce').fill('Hello from Playwright');
    //await frame.locator('input.form-control').fill('test@email.com');
-   await expect(iframe.locator('body')).toBeVisible();
+   await expect(editor.locator('#tinymce')).toHaveText('Hello from Playwright');
 
 });
