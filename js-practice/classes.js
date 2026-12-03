@@ -12,7 +12,7 @@ class LoginPage{
 }
 const page = new LoginPage('standard_user');
 console.log(page.greet());
-const page1 = new LoginPage('problem_user');
+const page1 = new LoginPage('problem_user');  
 console.log(page1.greet());
 
 class CartPage{
